@@ -5,12 +5,34 @@
 </tr>
 </table>
 
+[![Bash](https://img.shields.io/badge/Bash-3.2%2B-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Interactive picker](https://img.shields.io/badge/interactive-fzf-FFB000?logo=terminal&logoColor=white)](https://github.com/junegunn/fzf)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f)](./LICENSE)
+[![GitHub CLI](https://img.shields.io/badge/GitHub%20CLI-accounts-181717?logo=github)](https://cli.github.com/)
+
 `ghp` is a small command line account manager for [GitHub CLI](https://cli.github.com/).
 Use it to switch between accounts already authenticated with `gh`, add another
 account, or create an SSH signing key for an account.
 
+## How it works
+
+```mermaid
+flowchart LR
+    User[Developer] --> Menu[ghp menu or command]
+    Menu --> Host[GitHub host]
+    Host --> Account[Selected account]
+    Account --> Auth[GitHub CLI authentication]
+    Menu --> Key[Optional SSH signing key setup]
+    Auth --> Shell[Current shell session]
+```
+
+`ghp` uses accounts already authenticated with GitHub CLI. The shell integration
+applies the selected account and host to the current terminal; `ghp signing-key`
+creates or reuses a local SSH key and prints the steps to add its public key.
+
 ## Contents
 
+- [How it works](#how-it-works)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Install](#install)
