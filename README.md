@@ -14,38 +14,38 @@
 Use it to switch between accounts already authenticated with `gh`, add another
 account, or create an SSH signing key for an account.
 
-## How it works
+## 🧭 How it works
 
 ```mermaid
 flowchart LR
-    User[Developer] --> Menu[ghp menu or command]
-    Menu --> Host[GitHub host]
-    Host --> Account[Selected account]
-    Account --> Auth[GitHub CLI authentication]
-    Menu --> Key[Optional SSH signing key setup]
-    Auth --> Shell[Current shell session]
+    User[👩‍💻 Developer] --> Menu[🎛️ ghp menu or command]
+    Menu --> Host[🌐 GitHub host]
+    Host --> Account[👤 Selected account]
+    Account --> Auth[🔐 GitHub CLI authentication]
+    Menu --> Key[🔑 Optional SSH signing key setup]
+    Auth --> Shell[🖥️ Current shell session]
 ```
 
 `ghp` uses accounts already authenticated with GitHub CLI. The shell integration
 applies the selected account and host to the current terminal; `ghp signing-key`
 creates or reuses a local SSH key and prints the steps to add its public key.
 
-## Contents
+## 📚 Contents
 
-- [How it works](#how-it-works)
-- [Features](#features)
-- [Requirements](#requirements)
-- [Install](#install)
-- [Update](#update)
-- [Usage](#usage)
-- [GitHub Enterprise](#github-enterprise)
-- [SSH signing keys](#ssh-signing-keys)
-- [Changelog](#changelog)
-- [Maintainer automation](#maintainer-automation)
-- [Privacy](#privacy)
-- [License](#license)
+- [How it works](#-how-it-works)
+- [Features](#-features)
+- [Requirements](#-requirements)
+- [Install](#-install)
+- [Update](#-update)
+- [Usage](#-usage)
+- [GitHub Enterprise](#-github-enterprise)
+- [SSH signing keys](#-ssh-signing-keys)
+- [Changelog](#-changelog)
+- [Maintainer automation](#-maintainer-automation)
+- [Privacy](#-privacy)
+- [License](#-license)
 
-## Features
+## ✨ Features
 
 - Switch accounts directly or choose one from an interactive `fzf` menu.
 - List accounts and inspect the active account's authentication status.
@@ -54,7 +54,7 @@ creates or reuses a local SSH key and prints the steps to add its public key.
 - Target GitHub Enterprise with `GH_HOST`.
 - Install as a single executable; no build step or dotfiles repository required.
 
-## Requirements
+## ✅ Requirements
 
 | Dependency | Needed for |
 | --- | --- |
@@ -66,7 +66,7 @@ creates or reuses a local SSH key and prints the steps to add its public key.
 
 Authenticate accounts with `gh auth login` before switching between them.
 
-## Install
+## 📦 Install
 
 Install the latest version directly:
 
@@ -95,7 +95,7 @@ it is not already there. To install somewhere else, pass a destination:
 ./scripts/install.sh "$HOME/bin"
 ```
 
-## Update
+## 🔄 Update
 
 Update the installed command from a checkout:
 
@@ -128,7 +128,7 @@ curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/script
 
 You can also run `./ghp` directly from a checkout without installing it.
 
-## Usage
+## 🚀 Usage
 
 ```sh
 ghp                          # Open the interactive menu
@@ -143,7 +143,7 @@ ghp help                     # Show all commands
 
 The interactive menu needs `fzf`. All other commands work without it.
 
-## GitHub Enterprise
+## 🌐 GitHub Enterprise
 
 Set `GH_HOST` for a single command or export it for the shell session:
 
@@ -154,7 +154,7 @@ export GH_HOST=github.example.com
 
 The default host is `github.com`.
 
-## SSH signing keys
+## 🔑 SSH signing keys
 
 `ghp signing-key [account]` creates a new Ed25519 key under `~/.ssh` or updates
 the comment on an existing generated key for that host and account. The command
@@ -163,11 +163,11 @@ not upload keys; keep the private key file private. On macOS, use the printed
 `pbcopy` command to copy the public key. On Linux, display it with
 `cat ~/.ssh/<public-key-file>` and copy the output.
 
-## Changelog
+## 📝 Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for stable release notes. It is updated automatically when a stable GitHub Release is published.
 
-## Maintainer automation
+## ⚙️ Maintainer automation
 
 Shared workflows in
 [`modules-hub`](https://github.com/Bedatty-Engineering/modules-hub) validate
@@ -178,12 +178,12 @@ stale label. Manual maintenance runs preview changes by default.
 Stable GitHub Releases update the changelog. The manual backmerge uses
 `main → dev` only when the `dev` branch exists.
 
-## Privacy
+## 🔒 Privacy
 
 The repository contains no account names, authentication data, or
 machine-specific paths. Authentication stays in GitHub CLI. Generated signing
 keys stay on the local machine.
 
-## License
+## 📄 License
 
 MIT. See [LICENSE](LICENSE).
