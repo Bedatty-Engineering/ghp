@@ -18,6 +18,7 @@ account, or create an SSH signing key for an account.
 - [Usage](#usage)
 - [GitHub Enterprise](#github-enterprise)
 - [SSH signing keys](#ssh-signing-keys)
+- [Changelog](#changelog)
 - [Maintainer automation](#maintainer-automation)
 - [Privacy](#privacy)
 - [License](#license)
@@ -140,15 +141,20 @@ not upload keys; keep the private key file private. On macOS, use the printed
 `pbcopy` command to copy the public key. On Linux, display it with
 `cat ~/.ssh/<public-key-file>` and copy the output.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for stable release notes. It is updated automatically when a stable GitHub Release is published.
+
 ## Maintainer automation
 
 Shared workflows in
 [`modules-hub`](https://github.com/Bedatty-Engineering/modules-hub) validate
-pull requests and approve allowlisted authors after the checks pass. The bot
-also runs a weekly cleanup: branches inactive for 20 days, PRs inactive for 20
-days, issues inactive for 30 days, and workflow runs older than 45 days are
-reviewed. Stale PRs and issues close 7 days after receiving the stale label.
-Manual cleanup runs preview changes by default. Changes to `.github/labels.yml` sync labels automatically. A manual backmerge workflow lets maintainers choose the source and target branches.
+pull requests, approve allowlisted authors as `bedatty-bot`, sync labels, and
+run weekly maintenance. Stale PRs and issues close 7 days after receiving the
+stale label. Manual maintenance runs preview changes by default.
+
+Stable GitHub Releases update the changelog. The manual backmerge uses
+`main → dev` only when the `dev` branch exists.
 
 ## Privacy
 
