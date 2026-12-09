@@ -18,6 +18,7 @@ account, or create an SSH signing key for an account.
 - [Usage](#usage)
 - [GitHub Enterprise](#github-enterprise)
 - [SSH signing keys](#ssh-signing-keys)
+- [Maintainer automation](#maintainer-automation)
 - [Privacy](#privacy)
 - [License](#license)
 
@@ -138,6 +139,16 @@ prints the steps to add the public key to GitHub as a **Signing Key**. It does
 not upload keys; keep the private key file private. On macOS, use the printed
 `pbcopy` command to copy the public key. On Linux, display it with
 `cat ~/.ssh/<public-key-file>` and copy the output.
+
+## Maintainer automation
+
+Shared workflows in
+[`modules-hub`](https://github.com/Bedatty-Engineering/modules-hub) validate
+pull requests and approve allowlisted authors after the checks pass. The bot
+also runs a weekly cleanup: branches inactive for 20 days, PRs inactive for 20
+days, issues inactive for 30 days, and workflow runs older than 45 days are
+reviewed. Stale PRs and issues close 7 days after receiving the stale label.
+Manual cleanup runs preview changes by default.
 
 ## Privacy
 
