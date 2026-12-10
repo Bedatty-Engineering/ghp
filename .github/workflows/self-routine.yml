@@ -34,6 +34,7 @@ jobs:
   routine:
     uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
     with:
+      repository_description: "A GitHub CLI account manager with an interactive picker and SSH signing key setup."
       routine: ${{ github.event_name == 'push' && 'labels-sync' || inputs.routine || 'all' }}
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
       is_schedule: ${{ github.event_name == 'schedule' }}
