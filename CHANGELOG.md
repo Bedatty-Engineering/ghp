@@ -1,3 +1,31 @@
 # Changelog
 
+## [v0.1.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.1.0) (2026-12-10)
+
+### 🧹 Maintenance
+
+* **ghp:** add shared validation and routine workflows — by @bedatty ([#1](https://github.com/Bedatty-Engineering/ghp/pull/1))
+* **config:** automate changelogs and restrict backmerge — by @bedatty ([#6](https://github.com/Bedatty-Engineering/ghp/pull/6))
+* **config:** use standalone approval caller — by @bedatty ([#10](https://github.com/Bedatty-Engineering/ghp/pull/10))
+* **config:** consolidate routine workflow caller — by @bedatty ([#12](https://github.com/Bedatty-Engineering/ghp/pull/12))
+
+### 🐛 Fixes
+
+* **config:** run merged branch cleanup — by @bedatty ([#2](https://github.com/Bedatty-Engineering/ghp/pull/2))
+* **config:** isolate merged branch cleanup — by @bedatty ([#3](https://github.com/Bedatty-Engineering/ghp/pull/3))
+* **config:** invoke shared branch cleanup composite — by @bedatty ([#4](https://github.com/Bedatty-Engineering/ghp/pull/4))
+
+### ✨ Features
+
+* **config:** add label sync and manual backmerge — by @bedatty ([#5](https://github.com/Bedatty-Engineering/ghp/pull/5))
+* **release:** publish versioned ghp packages — by @bedatty ([#13](https://github.com/Bedatty-Engineering/ghp/pull/13))
+
+### 📚 Documentation
+
+* **docs:** refresh project README — by @bedatty ([#7](https://github.com/Bedatty-Engineering/ghp/pull/7))
+* **docs:** add emojis to README headings — by @bedatty ([#8](https://github.com/Bedatty-Engineering/ghp/pull/8))
+* **ghp:** standardize repository guidance and routines — by @bedatty ([#9](https://github.com/Bedatty-Engineering/ghp/pull/9))
+* **docs:** standardize organization README footer — by @bedatty ([#11](https://github.com/Bedatty-Engineering/ghp/pull/11))
+
 Entries are added automatically when a stable GitHub Release is published.
+
