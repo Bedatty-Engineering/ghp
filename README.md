@@ -62,16 +62,23 @@ creates or reuses a local SSH key and prints the steps to add its public key.
 | [GitHub CLI](https://cli.github.com/) | Account and authentication commands |
 | [fzf](https://github.com/junegunn/fzf) | Interactive account picker |
 | `ssh-keygen` | `ghp signing-key` |
-| `curl` | Remote install, update, and uninstall scripts |
+| `curl` | Downloading versioned release packages |
+| `shasum` or `sha256sum` | Verifying downloaded release packages |
 
 Authenticate accounts with `gh auth login` before switching between them.
 
 ## 📦 Install
 
-Install the latest version directly:
+Install the latest stable release directly:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/install.sh | bash
+```
+
+To pin a stable version, set `GHP_VERSION`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/install.sh | GHP_VERSION=v1.2.3 bash
 ```
 
 To choose another installation directory, set `GHP_INSTALL_DIR`:
@@ -89,7 +96,9 @@ cd ghp
 ```
 
 The installer copies `ghp` to `~/.local/bin`. Add that directory to `PATH` if
-it is not already there. To install somewhere else, pass a destination:
+it is not already there. A checkout installs the checked-out `ghp` by default;
+set `GHP_VERSION=latest` or a version tag to install a release package instead.
+To install somewhere else, pass a destination:
 
 ```sh
 ./scripts/install.sh "$HOME/bin"
@@ -97,21 +106,25 @@ it is not already there. To install somewhere else, pass a destination:
 
 ## 🔄 Update
 
-Update the installed command from a checkout:
+Update the installed command to the latest stable release:
 
 ```sh
 ./scripts/update.sh
 ```
 
-Or run the updater directly from GitHub:
+Or run the updater directly from GitHub, optionally pinning a stable version:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/update.sh | bash
 ```
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/update.sh | GHP_VERSION=v1.2.3 bash
+```
+
 For a custom installation directory, pass it as an argument or set
-`GHP_INSTALL_DIR`. The updater checks for an existing installation and only
-replaces it after validating the downloaded script.
+`GHP_INSTALL_DIR`. The updater checks for an existing installation, verifies
+the archive checksum, and validates the executable before replacing it.
 
 Remove the default installation from a checkout with:
 
@@ -165,7 +178,11 @@ not upload keys; keep the private key file private. On macOS, use the printed
 
 ## 📝 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for stable release notes. It is updated automatically when a stable GitHub Release is published.
+See [CHANGELOG.md](CHANGELOG.md) for stable release notes. Releases publish a
+`ghp.tar.gz` package and `checksums.txt`; `scripts/install.sh` and
+`scripts/update.sh` verify the package checksum before installing it. Use
+`GHP_VERSION=latest` or a stable tag such as `v1.2.3` to select a release.
+The changelog is updated automatically when a stable GitHub Release is published.
 
 ## ⚙️ Maintainer automation
 
