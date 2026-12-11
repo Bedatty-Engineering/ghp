@@ -56,11 +56,11 @@ flowchart LR
 
 | Dependency | Needed for |
 | --- | --- |
-| macOS, Linux, or Windows | Running a matching release binary |
+| macOS, Linux, or Windows (amd64 or arm64) | Running a matching release binary |
 | [GitHub CLI](https://cli.github.com/) | Account and authentication commands |
 | [fzf](https://github.com/junegunn/fzf) | Interactive account picker only |
 | `ssh-keygen` | `ghp signing-key` |
-| Bash/Zsh or PowerShell | Optional shell wrapper |
+| Bash/Zsh on macOS/Linux or PowerShell on Windows | Optional shell wrapper |
 
 Authenticate accounts with `gh auth login` before switching between them.
 
@@ -169,7 +169,22 @@ This writes `dist/ghp` on macOS/Linux. On Windows, build the native executable w
 
 ## 🗑️ Uninstall
 
-On macOS/Linux run `./scripts/uninstall.sh`; on Windows run `./scripts/uninstall.ps1`. Remove the wrapper `source` or dot-source line from your shell profile as well.
+On macOS/Linux, remove the binary and Bash/Zsh wrapper directly:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/uninstall.sh | bash
+```
+
+On Windows PowerShell, remove the binary and wrapper with:
+
+```powershell
+irm https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/uninstall.ps1 | iex
+```
+
+From a checkout, you can run `./scripts/uninstall.sh` or
+`./scripts/uninstall.ps1`. Remove the wrapper `source` or dot-source line from
+your shell profile as well. Set `GHP_INSTALL_DIR` before uninstalling if you
+used a custom install directory.
 
 ## 📝 Changelog
 
