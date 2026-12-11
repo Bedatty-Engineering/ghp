@@ -20,10 +20,9 @@ on:
           - stale-issue
           - labels-sync
           - workflow-runs-cleanup
-          - backmerge
         default: all
       dry_run:
-        description: Preview routine changes; disable this to apply changes or run backmerge
+        description: Preview routine changes; disable this to apply changes
         type: boolean
         default: true
   pull_request:
@@ -60,12 +59,5 @@ jobs:
       merged_branch: ${{ github.event.pull_request.head.ref }}
       dry_run: false
       protected_branches: "main,master,dev,stg,develop,release/*,release-candidate,hotfix/*,tier-*"
-    secrets:
-      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
-
-  backmerge:
-    name: Backmerge main into dev
-    if: github.event_name == 'workflow_dispatch' && inputs.routine == 'backmerge' && inputs.dry_run == false
-    uses: Bedatty-Engineering/modules-hub/.github/workflows/backmerge.yml@tier-1
     secrets:
       REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}

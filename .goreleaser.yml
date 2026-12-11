@@ -1,0 +1,44 @@
+version: 2
+project_name: ghp
+
+builds:
+  - id: ghp
+    main: ./cmd/ghp
+    binary: ghp
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - ids:
+      - ghp
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: shell/ghp.sh
+        dst: .
+      - src: shell/ghp.ps1
+        dst: .
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github-native

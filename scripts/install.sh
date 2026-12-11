@@ -1,63 +1,73 @@
 #!/usr/bin/env bash
-# Install ghp from this checkout or a versioned GitHub Release package.
-
+# Install ghp from a checkout or a checksummed GitHub Release archive.
 set -euo pipefail
 
-readonly repository='Bedatty-Engineering/ghp'
+readonly repo='Bedatty-Engineering/ghp'
 install_dir="${GHP_INSTALL_DIR:-${1:-$HOME/.local/bin}}"
-script_dir=$(cd "$(dirname "${BASH_SOURCE[0]:-}")" 2>/dev/null && pwd || true)
-source_file="$script_dir/../ghp"
-work_dir=$(mktemp -d)
+data_dir="${GHP_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/ghp}"
+requested_version="${GHP_VERSION:-latest}"
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo_root=$(cd "$script_dir/.." && pwd)
+work_dir=$(mktemp -d "${TMPDIR:-/tmp}/ghp-install.XXXXXX")
 trap 'rm -rf "$work_dir"' EXIT
+package_dir="$work_dir/package"
+mkdir -p "$package_dir"
 
-verify_checksum() {
-  if command -v shasum >/dev/null 2>&1; then
-    shasum -a 256 -c checksums.txt
-  elif command -v sha256sum >/dev/null 2>&1; then
-    sha256sum -c checksums.txt
-  else
-    printf 'ghp installer: shasum or sha256sum is required to verify the release.\n' >&2
-    return 1
-  fi
-}
-
-download_release() {
-  local version="$1" base_url
-  if [[ "$version" == 'latest' ]]; then
-    base_url="https://github.com/$repository/releases/latest/download"
-  elif [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    base_url="https://github.com/$repository/releases/download/$version"
-  else
-    printf 'ghp installer: GHP_VERSION must be latest or a stable tag such as v1.2.3.\n' >&2
-    return 1
-  fi
-  command -v curl >/dev/null 2>&1 || {
-    printf 'ghp installer: curl is required to download ghp.\n' >&2
-    return 1
-  }
-  curl -fsSL "$base_url/ghp.tar.gz" -o "$work_dir/ghp.tar.gz"
-  curl -fsSL "$base_url/checksums.txt" -o "$work_dir/checksums.txt"
-  (cd "$work_dir" && verify_checksum)
-  tar -xzf "$work_dir/ghp.tar.gz" -C "$work_dir" ghp
-}
-
-requested_version="${GHP_VERSION:-}"
-if [[ -f "$source_file" && -z "$requested_version" ]]; then
-  cp "$source_file" "$work_dir/ghp"
-else
-  download_release "${requested_version:-latest}"
-fi
-
-if [[ ! -s "$work_dir/ghp" ]] || ! head -n 1 "$work_dir/ghp" | grep -q '^#!/usr/bin/env bash$'; then
-  printf 'ghp installer: package does not contain a valid ghp executable.\n' >&2
+if [[ "$requested_version" != latest && ! "$requested_version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  printf 'ghp installer: GHP_VERSION must be latest or a stable tag such as v1.2.3.\n' >&2
   exit 1
 fi
-bash -n "$work_dir/ghp"
 
-mkdir -p "$install_dir"
-install -m 755 "$work_dir/ghp" "$install_dir/ghp"
+if [[ -f "$repo_root/go.mod" && -f "$repo_root/cmd/ghp/main.go" && -z "$requested_version" ]]; then
+  command -v go >/dev/null 2>&1 || { printf 'ghp installer: Go is required to build from source.\n' >&2; exit 1; }
+  (cd "$repo_root" && go build -trimpath -o "$package_dir/ghp" ./cmd/ghp)
+  cp "$repo_root/shell/ghp.sh" "$package_dir/ghp.sh"
+else
+  command -v curl >/dev/null 2>&1 || { printf 'ghp installer: curl is required to download ghp.\n' >&2; exit 1; }
+  command -v tar >/dev/null 2>&1 || { printf 'ghp installer: tar is required to extract the release archive.\n' >&2; exit 1; }
+  case "$(uname -s)" in
+    Darwin) platform_os='darwin' ;;
+    Linux) platform_os='linux' ;;
+    *) printf 'ghp installer: use scripts/install.ps1 on Windows.\n' >&2; exit 1 ;;
+  esac
+  case "$(uname -m)" in
+    x86_64|amd64) platform_arch='amd64' ;;
+    arm64|aarch64) platform_arch='arm64' ;;
+    *) printf 'ghp installer: unsupported CPU architecture: %s\n' "$(uname -m)" >&2; exit 1 ;;
+  esac
+  archive_name="ghp_${platform_os}_${platform_arch}.tar.gz"
+  if [[ "$requested_version" == latest ]]; then
+    download_base="https://github.com/$repo/releases/latest/download"
+  else
+    download_base="https://github.com/$repo/releases/download/$requested_version"
+  fi
+  curl -fsSL "$download_base/$archive_name" -o "$work_dir/$archive_name"
+  curl -fsSL "$download_base/checksums.txt" -o "$work_dir/checksums.txt"
+  expected_checksum=$(awk -v name="$archive_name" '$2 == name { print $1 }' "$work_dir/checksums.txt")
+  [[ "$expected_checksum" =~ ^[[:xdigit:]]{64}$ ]] || { printf 'ghp installer: release checksum is missing or invalid.\n' >&2; exit 1; }
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual_checksum=$(sha256sum "$work_dir/$archive_name" | awk '{ print $1 }')
+  elif command -v shasum >/dev/null 2>&1; then
+    actual_checksum=$(shasum -a 256 "$work_dir/$archive_name" | awk '{ print $1 }')
+  else
+    printf 'ghp installer: sha256sum or shasum is required to verify the release archive.\n' >&2; exit 1
+  fi
+  [[ "$actual_checksum" == "$expected_checksum" ]] || { printf 'ghp installer: release archive checksum does not match.\n' >&2; exit 1; }
+  tar -xzf "$work_dir/$archive_name" -C "$package_dir"
+fi
+
+[[ -s "$package_dir/ghp" && -f "$package_dir/ghp.sh" ]] || { printf 'ghp installer: package is missing the binary or shell integration.\n' >&2; exit 1; }
+mkdir -p "$install_dir" "$data_dir"
+temporary_binary=$(mktemp "$install_dir/.ghp-install.XXXXXX")
+temporary_integration=$(mktemp "$data_dir/.ghp-install.XXXXXX")
+trap 'rm -f "$temporary_binary" "$temporary_integration"; rm -rf "$work_dir"' EXIT
+cp "$package_dir/ghp" "$temporary_binary"
+cp "$package_dir/ghp.sh" "$temporary_integration"
+chmod 755 "$temporary_binary"
+chmod 644 "$temporary_integration"
+mv -f "$temporary_binary" "$install_dir/ghp"
+mv -f "$temporary_integration" "$data_dir/ghp.sh"
 printf 'Installed ghp to %s/ghp\n' "$install_dir"
-case ":${PATH}:" in
-  *":${install_dir}:"*) ;;
-  *) printf 'Add this directory to PATH: %s\n' "$install_dir" ;;
-esac
+printf 'Installed Bash/Zsh integration to %s/ghp.sh\n' "$data_dir"
+case ":${PATH}:" in *":${install_dir}:"*) ;; *) printf 'Add this directory to PATH: %s\n' "$install_dir" ;; esac
+printf 'Add this line to ~/.bashrc or ~/.zshrc:\n  source "%s/ghp.sh"\n' "$data_dir"
