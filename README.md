@@ -228,6 +228,16 @@ See [CHANGELOG.md](CHANGELOG.md) for stable release notes. It is updated automat
 
 Shared workflows in [`modules-hub`](https://github.com/Bedatty-Engineering/modules-hub) validate pull requests, approve eligible authors as `bedatty-bot`, sync labels, and run weekly maintenance. Manual maintenance runs preview changes by default. Stable releases publish cross-platform binaries and update the changelog.
 
+If a release was published but its changelog update failed, rerun only the
+changelog update with the existing tag:
+
+```sh
+gh workflow run release.yml --repo Bedatty-Engineering/ghp --ref main \
+  --field dry_run=true --field changelog_release_tag=v0.3.0
+```
+
+This does not publish another binary release.
+
 ## 🔒 Privacy
 
 The repository contains no account names, authentication data, or machine-specific paths. `ghp` delegates authentication and token storage to GitHub CLI. Generated signing keys remain on the local machine.
