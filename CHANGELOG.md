@@ -12,13 +12,6 @@
 
 **Compare:** [Changes since the previous release](https://github.com/Bedatty-Engineering/ghp/compare/v0.1.0...v0.2.0)
 
-## [Unreleased]
-
-### ✨ Features
-
-* **ghp:** replace the Bash command with a cross-platform Go CLI.
-
-
 ## [v0.1.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.1.0) (2026-12-10)
 
 ### 🧹 Maintenance
