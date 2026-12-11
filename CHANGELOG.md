@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.3.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.3.0) (2026-12-11)
+
+### 📚 Documentation
+
+* **ghp:** remove released duplicate changelog entry — by @bedatty ([#16](https://github.com/Bedatty-Engineering/ghp/pull/16))
+* **ghp:** link maintainer automation in contents — by @bedatty ([#17](https://github.com/Bedatty-Engineering/ghp/pull/17))
+* **docs:** clarify uninstall instructions — by @bedatty ([#18](https://github.com/Bedatty-Engineering/ghp/pull/18))
+* **docs:** document Windows updates — by @bedatty ([#19](https://github.com/Bedatty-Engineering/ghp/pull/19))
+
+### ✨ Features
+
+* **ghp:** add standalone MCP server — by @bedatty ([#20](https://github.com/Bedatty-Engineering/ghp/pull/20))
+
+**Compare:** [Changes since the previous release](https://github.com/Bedatty-Engineering/ghp/compare/v0.2.0...v0.3.0)
+
 ## [v0.2.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.2.0) (2026-12-11)
 
 ### 🧹 Maintenance
@@ -40,5 +55,6 @@
 * **docs:** standardize organization README footer — by @bedatty ([#11](https://github.com/Bedatty-Engineering/ghp/pull/11))
 
 Entries are added automatically when a stable GitHub Release is published.
+
 
 
