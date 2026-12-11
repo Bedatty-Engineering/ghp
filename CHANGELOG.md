@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.2.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.2.0) (2026-12-11)
+
+### 🧹 Maintenance
+
+* **config:** add grouped Dependabot schedules — by @bedatty ([#14](https://github.com/Bedatty-Engineering/ghp/pull/14))
+
+### ✨ Features
+
+* **ghp:** migrate CLI to Go and add cross-platform releases — by @bedatty ([#15](https://github.com/Bedatty-Engineering/ghp/pull/15))
+
+**Compare:** [Changes since the previous release](https://github.com/Bedatty-Engineering/ghp/compare/v0.1.0...v0.2.0)
+
 ## [Unreleased]
 
 ### ✨ Features
@@ -35,4 +47,5 @@
 * **docs:** standardize organization README footer — by @bedatty ([#11](https://github.com/Bedatty-Engineering/ghp/pull/11))
 
 Entries are added automatically when a stable GitHub Release is published.
+
 
