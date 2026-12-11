@@ -122,7 +122,16 @@ On macOS and Linux, run `./scripts/update.sh` from a checkout or fetch it direct
 curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/update.sh | bash
 ```
 
-On Windows, run `./scripts/update.ps1`. Set `GHP_VERSION` to pin a release. Both installers verify SHA-256 before replacing the installed executable.
+On Windows PowerShell, update directly from GitHub:
+
+```powershell
+irm https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/update.ps1 | iex
+```
+
+Set `$env:GHP_VERSION = 'v0.2.0'` before running the command to pin a stable
+release. You can also run `./scripts/update.ps1` from a checkout. The updater
+uses the matching Windows architecture archive and verifies SHA-256 before
+replacing the installed executable and wrapper.
 
 ## 🚀 Usage
 
