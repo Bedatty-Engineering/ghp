@@ -6,46 +6,39 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Preview the next version without publishing
+        description: Preview the next tag without publishing
         required: false
         type: boolean
         default: true
-      release_tag:
-        description: Existing stable tag to resume after a failed publication
-        required: false
-        type: string
-        default: ""
   release:
     types: [published]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: release-${{ github.event.release.tag_name || github.ref }}
+  group: ghp-release-main
   cancel-in-progress: false
 
 jobs:
   release:
-    if: github.event_name != 'release' && github.ref == 'refs/heads/main'
-    uses: Bedatty-Engineering/modules-hub/.github/workflows/utility-release.yml@tier-1
+    name: Tag and publish ghp binaries
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/go-release.yml@tier-1
     with:
-      package_name: ghp
-      archive_format: tar.gz
-      package_files: |
-        ghp
-        scripts/install.sh
-        scripts/update.sh
-        scripts/uninstall.sh
-        LICENSE
-        README.md
-      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
-      release_tag: ${{ inputs.release_tag || '' }}
+      initial_version: "0.1.0"
+      go_version_file: go.mod
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     secrets:
       repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
 
   changelog:
+    name: Update stable changelog
     if: github.event_name == 'release' && github.event.release.prerelease == false
+    permissions:
+      contents: write
     uses: Bedatty-Engineering/modules-hub/.github/workflows/update-changelog.yml@tier-1
     with:
       release_tag: ${{ github.event.release.tag_name }}

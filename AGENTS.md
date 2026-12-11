@@ -10,6 +10,7 @@
 - Keep a contents list for long READMEs. Verify section anchors, repository links, and local file links when editing it.
 - Preserve the installation, account, GitHub Enterprise, SSH signing key, changelog, and maintainer automation guidance while those features exist.
 - Keep examples runnable and never imply that `ghp` uploads or stores private SSH keys.
+- Keep platform, shell, and dependency claims accurate for macOS, Linux, Windows, Bash, Zsh, and PowerShell.
 
 For `ghp`, diagrams should show how the selected host and account relate to GitHub CLI authentication and shell integration. Keep `ghp signing-key` separate from authentication: it creates or reuses a local key and prints instructions for adding its public key.
 
@@ -23,3 +24,4 @@ For `ghp`, diagrams should show how the selected host and account relate to GitH
 - Put repository maintenance in `.github/workflows/routine.yml`, including labels, stale item handling, merged-branch cleanup, and manual backmerge when the repository uses backmerge lanes.
 - Keep this file as a thin caller of `modules-hub` at the repository tier.
 - Do not name consumer workflows `self-*`; that prefix is reserved for `modules-hub` internal entrypoints. Name other workflows after their purpose.
+- Keep release tagging, binary builds, archives, checksums, and stable changelog updates in `.github/workflows/release.yml` through shared `modules-hub` workflows.

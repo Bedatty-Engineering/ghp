@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### ✨ Features
+
+* **ghp:** replace the Bash command with a cross-platform Go CLI.
+
+
 ## [v0.1.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.1.0) (2026-12-10)
 
 ### 🧹 Maintenance
