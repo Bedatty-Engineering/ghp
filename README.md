@@ -34,6 +34,7 @@ flowchart LR
 - [Shell integration](#-shell-integration)
 - [Update](#-update)
 - [Usage](#-usage)
+- [AI agents](#-ai-agents)
 - [GitHub Enterprise](#-github-enterprise)
 - [SSH signing keys](#-ssh-signing-keys)
 - [Build from source](#-build-from-source)
@@ -51,6 +52,7 @@ flowchart LR
 - Create or reuse an Ed25519 SSH key for GitHub commit signing.
 - Target GitHub Enterprise with `GH_HOST`.
 - Run native release binaries on macOS, Linux, and Windows.
+- Let MCP clients inspect authenticated accounts without returning tokens.
 
 ## ✅ Requirements
 
@@ -143,10 +145,33 @@ ghp status                   # Show active account and auth status
 ghp login                    # Authenticate another account
 ghp logout [account]         # Log out (defaults to the active account)
 ghp signing-key [account]    # Create or reuse an SSH signing key
+ghp mcp                      # Start the read-only MCP server for agents
 ghp help                     # Show all commands
 ```
 
 The interactive menu needs `fzf`. Other commands work without it.
+
+## 🤖 AI agents
+
+`ghp mcp` exposes `ghp.accounts.list` and `ghp.account.status` over stdio.
+They report usernames and authentication status for `GH_HOST` or the host
+provided to the tool, and never return tokens.
+
+Register the server with Codex:
+
+```sh
+codex mcp add ghp -- ghp mcp
+```
+
+Register it with Claude Code:
+
+```sh
+claude mcp add --transport stdio --scope user ghp -- ghp mcp
+```
+
+Switching an account changes the active GitHub CLI identity for that host, so
+the `ghp.account.use` tool is hidden by default. Add `--allow-switch` to the
+server command to expose it.
 
 ## 🌐 GitHub Enterprise
 
