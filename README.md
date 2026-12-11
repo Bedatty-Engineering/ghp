@@ -39,6 +39,7 @@ flowchart LR
 - [Build from source](#-build-from-source)
 - [Uninstall](#-uninstall)
 - [Changelog](#-changelog)
+- [Maintainer automation](#-maintainer-automation)
 - [Privacy](#-privacy)
 - [License](#-license)
 
