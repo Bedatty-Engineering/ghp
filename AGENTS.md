@@ -12,6 +12,7 @@
 - Keep examples runnable and never imply that `ghp` uploads or stores private SSH keys.
 - Keep platform, shell, and dependency claims accurate for macOS, Linux, Windows, Bash, Zsh, and PowerShell.
 - Document a working update command for each published OS. For Windows, make the PowerShell updater usable both from a checkout and via the documented direct-download command, pin releases through the existing version variable, and keep checksum verification in place.
+- Keep the standalone MCP useful alongside `ctx`: never return GitHub tokens, and keep account switching hidden unless the server is explicitly started with `--allow-switch`.
 
 For `ghp`, diagrams should show how the selected host and account relate to GitHub CLI authentication and shell integration. Keep `ghp signing-key` separate from authentication: it creates or reuses a local key and prints instructions for adding its public key.
 

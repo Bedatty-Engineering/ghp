@@ -87,6 +87,8 @@ func (a *app) run(args []string) error {
 		return nil
 	case "status":
 		return a.status()
+	case "mcp":
+		return a.serveMCP(rest)
 	case "login":
 		return a.terminal("auth", "login", "--hostname", a.host)
 	case "logout":
@@ -125,6 +127,7 @@ Usage:
   ghp logout [account]             Log out an account (defaults to the active account)
   ghp signing-key [account]        Create or reuse an SSH signing key
   ghp install [directory]          Install this binary (default: ~/.local/bin)
+  ghp mcp [--allow-switch]         Start the MCP server (account switching is opt-in)
   ghp help
 
 Set GH_HOST to use GitHub Enterprise instead of github.com.
