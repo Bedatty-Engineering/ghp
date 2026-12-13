@@ -55,6 +55,18 @@ func (a *app) run(args []string) error {
 		return err
 	case "install":
 		return a.install(rest)
+	case "agent":
+		if len(rest) == 0 {
+			return errors.New("usage: ghp agent setup|remove [--codex] [--claude] [--dry-run]")
+		}
+		switch rest[0] {
+		case "setup":
+			return setupAgentClients(rest[1:])
+		case "remove":
+			return removeAgentClients(rest[1:])
+		default:
+			return errors.New("usage: ghp agent setup|remove [--codex] [--claude] [--dry-run]")
+		}
 	}
 	path, err := exec.LookPath("gh")
 	if err != nil {
@@ -128,6 +140,8 @@ Usage:
   ghp signing-key [account]        Create or reuse an SSH signing key
   ghp install [directory]          Install this binary (default: ~/.local/bin)
   ghp mcp [--allow-switch]         Start the MCP server (account switching is opt-in)
+  ghp agent setup [options]        Register the read-only MCP globally for Codex/Claude
+  ghp agent remove [options]       Remove the MCP and managed global instructions
   ghp help
 
 Set GH_HOST to use GitHub Enterprise instead of github.com.

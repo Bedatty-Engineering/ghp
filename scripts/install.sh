@@ -69,5 +69,26 @@ mv -f "$temporary_binary" "$install_dir/ghp"
 mv -f "$temporary_integration" "$data_dir/ghp.sh"
 printf 'Installed ghp to %s/ghp\n' "$install_dir"
 printf 'Installed Bash/Zsh integration to %s/ghp.sh\n' "$data_dir"
-case ":${PATH}:" in *":${install_dir}:"*) ;; *) printf 'Add this directory to PATH: %s\n' "$install_dir" ;; esac
-printf 'Add this line to ~/.bashrc or ~/.zshrc:\n  source "%s/ghp.sh"\n' "$data_dir"
+rc_file=''
+case "${SHELL##*/}" in
+  zsh) rc_file="$HOME/.zshrc" ;;
+  bash)
+    if [[ "$(uname -s)" == Darwin ]]; then rc_file="$HOME/.bash_profile"; else rc_file="$HOME/.bashrc"; fi
+    ;;
+esac
+if [[ -n "$rc_file" ]]; then
+  touch "$rc_file"
+  source_line="source \"$data_dir/ghp.sh\""
+  if ! grep -Fqx "$source_line" "$rc_file"; then printf '\n%s\n' "$source_line" >> "$rc_file"; fi
+  path_line="export PATH=\"$install_dir:\$PATH\""
+  if [[ ":$PATH:" != *":$install_dir:"* ]] && ! grep -Fqx "$path_line" "$rc_file"; then printf '%s\n' "$path_line" >> "$rc_file"; fi
+  printf 'Configured %s for ghp and PATH.\n' "$rc_file"
+else
+  printf 'Add %s to PATH and source %s/ghp.sh in your shell startup file.\n' "$install_dir" "$data_dir"
+fi
+if command -v codex >/dev/null 2>&1 || command -v claude >/dev/null 2>&1; then
+  "$install_dir/ghp" agent setup
+else
+  printf 'No Codex or Claude Code CLI found. Install one, then run: %s/ghp agent setup\n' "$install_dir"
+fi
+printf 'Restart your terminal and agent client to load the setup.\n'
