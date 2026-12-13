@@ -4,11 +4,11 @@
 
 ### 🧹 Maintenance
 
-* **release:** add manual changelog recovery input — by @bedatty ([#21](https://github.com/Bedatty-Engineering/ghp/pull/21))
+* **release:** add manual changelog recovery input ([#21](https://github.com/Bedatty-Engineering/ghp/pull/21)) — by @bedatty
 
 ### ✨ Features
 
-* **config:** add global Codex and Claude setup — by @bedatty ([#22](https://github.com/Bedatty-Engineering/ghp/pull/22))
+* **config:** add global Codex and Claude setup ([#22](https://github.com/Bedatty-Engineering/ghp/pull/22)) — by @bedatty
 
 **Compare:** [Changes since the previous release](https://github.com/Bedatty-Engineering/ghp/compare/v0.3.0...v0.4.0)
 
@@ -67,6 +67,7 @@
 * **docs:** standardize organization README footer ([#11](https://github.com/Bedatty-Engineering/ghp/pull/11)) — by @bedatty
 
 Entries are added automatically when a stable GitHub Release is published.
+
 
 
 
