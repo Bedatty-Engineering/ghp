@@ -26,8 +26,28 @@ try {
     Copy-Item (Join-Path $temp 'package/ghp.exe') (Join-Path $installDir 'ghp.exe') -Force
     Copy-Item (Join-Path $temp 'package/ghp.ps1') (Join-Path $installDir 'ghp.ps1') -Force
     Write-Host "Installed ghp to $(Join-Path $installDir 'ghp.exe')"
-    Write-Host "Dot-source the PowerShell wrapper in your profile: . '$(Join-Path $installDir 'ghp.ps1')'"
-    if (($env:PATH -split ';') -notcontains $installDir) { Write-Host "Add this directory to your user PATH: $installDir" }
+    $wrapperPath = Join-Path $installDir 'ghp.ps1'
+    $profileDirectory = Split-Path -Parent $PROFILE
+    New-Item -ItemType Directory -Path $profileDirectory -Force | Out-Null
+    if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE | Out-Null }
+    $profileLine = ". `"$wrapperPath`""
+    if (-not (Select-String -Path $PROFILE -SimpleMatch -Quiet -Pattern $profileLine)) {
+        Add-Content -Path $PROFILE -Value $profileLine
+    }
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if (($userPath -split ';') -notcontains $installDir) {
+        [Environment]::SetEnvironmentVariable('Path', (@($userPath, $installDir) -join ';').Trim(';'), 'User')
+    }
+    if (($env:PATH -split ';') -notcontains $installDir) { $env:PATH = "$installDir;$env:PATH" }
+    $agents = @('codex', 'claude') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue }
+    if ($agents.Count -gt 0) {
+        & (Join-Path $installDir 'ghp.exe') agent setup
+        if ($LASTEXITCODE -ne 0) { throw 'ghp agent setup failed.' }
+    } else {
+        Write-Host "No Codex or Claude Code CLI found. Install one, then run: `"$(Join-Path $installDir 'ghp.exe')`" agent setup"
+    }
+    Write-Host "Configured PowerShell profile: $PROFILE"
+    Write-Host 'Restart the terminal and agent client to load ghp.'
 } finally {
     Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue
 }

@@ -74,7 +74,7 @@ Authenticate accounts with `gh auth login` before switching between them.
 curl -fsSL https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/install.sh | bash
 ```
 
-Pin a stable version with `GHP_VERSION=v0.1.0`. The installer verifies the downloaded archive against the release checksum before replacing files.
+Pin a stable version with `GHP_VERSION=v0.3.0`. The installer verifies the downloaded archive against the release checksum before replacing files.
 
 ### Windows PowerShell
 
@@ -86,7 +86,7 @@ Pin a stable version with `GHP_VERSION=v0.1.0`. The installer verifies the downl
 irm https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/install.ps1 | iex
 ```
 
-Set `$env:GHP_VERSION = 'v0.1.0'` before running the installer to pin a version. The PowerShell installer verifies the archive checksum. Add the install directory to `PATH` and dot-source `ghp.ps1` from your PowerShell profile.
+Set `$env:GHP_VERSION = 'v0.3.0'` before running the installer to pin a version. The installer verifies the archive, adds its directory to `PATH`, configures the PowerShell profile, and registers the user-scope MCP when Codex or Claude Code is installed.
 
 ### From a checkout
 
@@ -100,15 +100,13 @@ Go is required to build from a checkout. Or build with `make build`.
 
 ## 🐚 Shell integration
 
-The wrappers make invocation consistent in the current shell; account switching itself is persisted by GitHub CLI.
-
-For Bash or Zsh, add this to `~/.bashrc` or `~/.zshrc`:
+The wrappers make invocation consistent in the current shell; account switching itself is persisted by GitHub CLI. The installer configures the shell startup file automatically. For a custom installation or manual setup, add this to `~/.bashrc` or `~/.zshrc`:
 
 ```sh
 source "$HOME/.local/share/ghp/ghp.sh"
 ```
 
-For PowerShell, add this to your profile:
+For a custom Windows installation, add this to your PowerShell profile:
 
 ```powershell
 . "$HOME/.local/bin/ghp.ps1"
@@ -130,7 +128,7 @@ On Windows PowerShell, update directly from GitHub:
 irm https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/update.ps1 | iex
 ```
 
-Set `$env:GHP_VERSION = 'v0.2.0'` before running the command to pin a stable
+Set `$env:GHP_VERSION = 'v0.3.0'` before running the command to pin a stable
 release. You can also run `./scripts/update.ps1` from a checkout. The updater
 uses the matching Windows architecture archive and verifies SHA-256 before
 replacing the installed executable and wrapper.
@@ -146,6 +144,8 @@ ghp login                    # Authenticate another account
 ghp logout [account]         # Log out (defaults to the active account)
 ghp signing-key [account]    # Create or reuse an SSH signing key
 ghp mcp                      # Start the read-only MCP server for agents
+ghp agent setup              # Register ghp globally for Codex/Claude Code
+ghp agent remove             # Remove managed agent registration
 ghp help                     # Show all commands
 ```
 
@@ -157,21 +157,15 @@ The interactive menu needs `fzf`. Other commands work without it.
 They report usernames and authentication status for `GH_HOST` or the host
 provided to the tool, and never return tokens.
 
-Register the server with Codex:
+Install `ghp` once and run `ghp agent setup` to register its MCP at user scope
+for Codex and Claude Code. The installer runs setup automatically when either
+client is already installed. The registration is available across repositories
+and new sessions after restarting the agent client. Use
+`ghp agent setup --dry-run` to preview or `ghp agent remove` to remove the MCP
+and managed instructions.
 
-```sh
-codex mcp add ghp -- ghp mcp
-```
-
-Register it with Claude Code:
-
-```sh
-claude mcp add --transport stdio --scope user ghp -- ghp mcp
-```
-
-Switching an account changes the active GitHub CLI identity for that host, so
-the `ghp.account.use` tool is hidden by default. Add `--allow-switch` to the
-server command to expose it.
+Account switching is disabled in the default MCP because it changes the active
+GitHub CLI identity. `ghp agent setup` does not enable it.
 
 ## 🌐 GitHub Enterprise
 
@@ -216,8 +210,8 @@ irm https://raw.githubusercontent.com/Bedatty-Engineering/ghp/main/scripts/unins
 ```
 
 From a checkout, you can run `./scripts/uninstall.sh` or
-`./scripts/uninstall.ps1`. Remove the wrapper `source` or dot-source line from
-your shell profile as well. Set `GHP_INSTALL_DIR` before uninstalling if you
+`./scripts/uninstall.ps1`. The uninstallers remove the managed MCP instructions
+and shell startup entries. Set `GHP_INSTALL_DIR` before uninstalling if you
 used a custom install directory.
 
 ## 📝 Changelog
