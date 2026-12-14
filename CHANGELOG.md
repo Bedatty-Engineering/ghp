@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.4.2](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.4.2) (2026-12-14)
+
+### 🐛 Fixes
+
+* **config:** package shell integrations correctly ([#24](https://github.com/Bedatty-Engineering/ghp/pull/24)) — by @bedatty
+
+**Compare:** [Changes since the previous release](https://github.com/Bedatty-Engineering/ghp/compare/v0.4.1...v0.4.2)
+
 ## [v0.4.1](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.4.1) (2026-12-14)
 
 ### 🐛 Fixes
@@ -75,6 +83,7 @@
 * **docs:** standardize organization README footer ([#11](https://github.com/Bedatty-Engineering/ghp/pull/11)) — by @bedatty
 
 Entries are added automatically when a stable GitHub Release is published.
+
 
 
 
