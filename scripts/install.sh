@@ -57,7 +57,14 @@ else
     printf 'ghp installer: sha256sum or shasum is required to verify the release archive.\n' >&2; exit 1
   fi
   [[ "$actual_checksum" == "$expected_checksum" ]] || { printf 'ghp installer: release archive checksum does not match.\n' >&2; exit 1; }
-  tar -xzf "$work_dir/$archive_name" -C "$package_dir"
+  # Older releases accidentally contain a regular archive entry named ".".
+  # Ignore it so extraction works with BSD tar as well as GNU tar.
+  tar -xzf "$work_dir/$archive_name" -C "$package_dir" --exclude='.'
+  if [[ ! -f "$package_dir/ghp.sh" ]]; then
+    shell_ref="$requested_version"
+    [[ "$shell_ref" != latest ]] || shell_ref=main
+    curl -fsSL "https://raw.githubusercontent.com/$repo/$shell_ref/shell/ghp.sh" -o "$package_dir/ghp.sh"
+  fi
 fi
 
 [[ -s "$package_dir/ghp" && -f "$package_dir/ghp.sh" ]] || { printf 'ghp installer: package is missing the binary or shell integration.\n' >&2; exit 1; }
