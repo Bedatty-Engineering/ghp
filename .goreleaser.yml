@@ -31,9 +31,9 @@ archives:
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
     files:
       - src: shell/ghp.sh
-        dst: .
+        dst: ghp.sh
       - src: shell/ghp.ps1
-        dst: .
+        dst: ghp.ps1
       - LICENSE
       - README.md
 
