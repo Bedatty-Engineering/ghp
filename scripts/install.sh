@@ -6,8 +6,12 @@ readonly repo='Bedatty-Engineering/ghp'
 install_dir="${GHP_INSTALL_DIR:-${1:-$HOME/.local/bin}}"
 data_dir="${GHP_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/ghp}"
 requested_version="${GHP_VERSION:-latest}"
-script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-repo_root=$(cd "$script_dir/.." && pwd)
+script_path="${BASH_SOURCE[0]:-}"
+repo_root=''
+if [[ -n "$script_path" && "$script_path" != /dev/stdin && -f "$script_path" ]]; then
+  script_dir=$(cd "$(dirname "$script_path")" && pwd)
+  repo_root=$(cd "$script_dir/.." && pwd)
+fi
 work_dir=$(mktemp -d "${TMPDIR:-/tmp}/ghp-install.XXXXXX")
 trap 'rm -rf "$work_dir"' EXIT
 package_dir="$work_dir/package"
@@ -18,7 +22,7 @@ if [[ "$requested_version" != latest && ! "$requested_version" =~ ^v[0-9]+\.[0-9
   exit 1
 fi
 
-if [[ -f "$repo_root/go.mod" && -f "$repo_root/cmd/ghp/main.go" && -z "$requested_version" ]]; then
+if [[ -n "$repo_root" && -f "$repo_root/go.mod" && -f "$repo_root/cmd/ghp/main.go" && -z "${GHP_VERSION:-}" ]]; then
   command -v go >/dev/null 2>&1 || { printf 'ghp installer: Go is required to build from source.\n' >&2; exit 1; }
   (cd "$repo_root" && go build -trimpath -o "$package_dir/ghp" ./cmd/ghp)
   cp "$repo_root/shell/ghp.sh" "$package_dir/ghp.sh"
