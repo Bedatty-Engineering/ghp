@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.4.1](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.4.1) (2026-12-14)
+
+### 🐛 Fixes
+
+* **config:** support piped installer execution ([#23](https://github.com/Bedatty-Engineering/ghp/pull/23)) — by @bedatty
+
+**Compare:** [Changes since the previous release](https://github.com/Bedatty-Engineering/ghp/compare/v0.4.0...v0.4.1)
+
 ## [v0.4.0](https://github.com/Bedatty-Engineering/ghp/releases/tag/v0.4.0) (2026-12-13)
 
 ### 🧹 Maintenance
@@ -67,6 +75,7 @@
 * **docs:** standardize organization README footer ([#11](https://github.com/Bedatty-Engineering/ghp/pull/11)) — by @bedatty
 
 Entries are added automatically when a stable GitHub Release is published.
+
 
 
 
